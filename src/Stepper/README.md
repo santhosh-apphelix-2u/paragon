@@ -272,6 +272,9 @@ implement navigation between steps by clicking on their headers.
 
 A composition of a stepper with a `FullscreenModal`.
 
+**Accessibility note:** If you want the dialog to be programmatically labeled by the visible modal heading, pass a stable `titleId`.
+This will apply the id to the rendered title element and set `aria-labelledby` on the dialog.
+
 ```jsx live
 () => {
   const steps = ['welcome', 'choose-cats', 'review'];
@@ -284,6 +287,7 @@ A composition of a stepper with a `FullscreenModal`.
       <Stepper activeKey={currentStep}>
         <FullscreenModal
           title="My dialog"
+          titleId="my-dialog-title"
           className="bg-light-200"
           isOpen={isOpen}
           onClose={close}
