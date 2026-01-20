@@ -40,6 +40,37 @@ describe('ModalDialog', () => {
     expect(screen.getByText('The content')).toBeInTheDocument();
   });
 
+  it('renders a dialog with aria-labelledby when ariaLabelledby is provided', () => {
+    const onClose = jest.fn();
+    render(
+      <IntlProvider locale="en" messages={{}}>
+        <ModalDialog
+          title="My dialog"
+          ariaLabelledby="my-modal-title"
+          isOpen
+          onClose={onClose}
+          size="md"
+          variant="default"
+          hasCloseButton
+          isOverflowVisible={false}
+        >
+          <ModalDialog.Header>
+            <ModalDialog.Title id="my-modal-title">The title</ModalDialog.Title>
+          </ModalDialog.Header>
+
+          <ModalDialog.Body>
+            <p>The content</p>
+          </ModalDialog.Body>
+        </ModalDialog>
+      </IntlProvider>,
+    );
+
+    const dialogNode = screen.getByRole('dialog');
+    expect(dialogNode).toBeInTheDocument();
+    expect(dialogNode).toHaveAttribute('aria-labelledby', 'my-modal-title');
+    expect(dialogNode).not.toHaveAttribute('aria-label');
+  });
+
   it('is hidden by default', () => {
     const onClose = jest.fn();
     render(

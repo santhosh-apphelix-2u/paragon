@@ -25,6 +25,13 @@ interface Props {
   children: React.ReactNode;
   /** The aria-label of the dialog */
   title: string;
+   /**
+   * The id of the element that labels the dialog.
+   *
+   * When provided, the dialog will be labeled with `aria-labelledby` instead
+   * of `aria-label`.
+   */
+  ariaLabelledby?: string;
   /** A callback to close the modal dialog, e.g. when Escape is pressed */
   onClose: () => void;
   /** Is the modal dialog open or closed? */
@@ -63,6 +70,7 @@ interface Props {
 function ModalDialog({
   children,
   title,
+  ariaLabelledby,
   isOpen = false,
   onClose,
   size = 'md',
@@ -80,11 +88,14 @@ function ModalDialog({
   const closeButtonText = closeLabel || intl.formatMessage(messages.closeButtonText);
   const isMobile = useMediaQuery({ query: '(max-width: 767.98px)' });
   const showFullScreen = (isFullscreenOnMobile && isMobile);
+  const accessibleNameProps: React.AriaAttributes = ariaLabelledby
+    ? { 'aria-labelledby': ariaLabelledby }
+    : { 'aria-label': title };
   return (
     <ModalLayer isOpen={isOpen} onClose={onClose} isBlocking={isBlocking} zIndex={zIndex}>
       <div
         role="dialog"
-        aria-label={title}
+        {...accessibleNameProps}
         className={classNames(
           'pgn__modal',
           {

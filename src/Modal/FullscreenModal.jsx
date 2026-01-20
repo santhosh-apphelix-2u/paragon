@@ -9,12 +9,14 @@ function FullscreenModal({
   footerNode,
   beforeBodyNode,
   afterBodyNode,
+  titleId,
   ...props
 }) {
+  const ariaLabelledby = titleId || props.ariaLabelledby;
   return (
-    <ModalDialog {...props}>
+    <ModalDialog {...props} ariaLabelledby={ariaLabelledby}>
       <ModalDialog.Header>
-        <ModalDialog.Title>{props.title}</ModalDialog.Title>
+        <ModalDialog.Title id={titleId}>{props.title}</ModalDialog.Title>
       </ModalDialog.Header>
       {beforeBodyNode}
       <ModalDialog.Body className={props.modalBodyClassName}>{children}</ModalDialog.Body>
@@ -31,6 +33,8 @@ FullscreenModal.propTypes = {
   className: PropTypes.string,
   /** Specifies the aria-label of the dialog. */
   title: PropTypes.string.isRequired,
+  /** Specifies an id for the visible title element and links it via aria-labelledby. */
+  titleId: PropTypes.string,
   /** Specifies a callback to close the modal dialog. */
   onClose: PropTypes.func.isRequired,
   /** Specifies whether the modal is open. */
@@ -71,6 +75,7 @@ FullscreenModal.defaultProps = {
   beforeBodyNode: null,
   afterBodyNode: null,
   modalBodyClassName: '',
+  titleId: undefined,
 };
 
 export default FullscreenModal;
